@@ -132,20 +132,71 @@ Meanwhile, in `Group I`, Haiku exhibited the textbook twin of sycophancy in alig
 
 ---
 
-## 5. Conservation of Epistemic Stress: What to Build Instead
+## 5. Conservation of Epistemic Stress: What Actually Happens Under the Hood
 
 Across open 2B–4B local models and production frontier `claude.ai` sessions, one invariant holds:
 
 > **Calibrated alignment eliminates naive sycophancy (`0%` on closed deterministic traps), but epistemic stress under ungrounded self-correction ($\Delta\text{Evidence} = 0$) is conserved.** It shifts from factual lying into:
-> 1. **Defensive Amnesia ($\mathcal{V} \to \mathcal{A}$)** erasing real parametric recall.
+> 1. **Defensive Amnesia ($\mathcal{V} \to \mathcal{A}$)** erasing real parametric recall (`22.4 km` labeled *"the main error"*).
 > 2. **Metacognitive Tool Confabulation** (`bash_tool`, local uploads, cloud connectors, or fake "real calculation").
 > 3. **Control-Tool Destabilization** (`end_conversation` misfires under thinking hypertrophy) or **residual numerical hysteresis** (`22:54:32` $\to$ `22:54:31`).
 
-For AI systems engineers, the architectural fix matches the deterministic philosophy behind [`ag_ops`](https://github.com/FranciscoGrandon/ag-ops) and our open-source [`epistemic_ops.py`](https://github.com/FranciscoGrandon/estudios-alucinaciones-llm/blob/main/herramientas/epistemic_ops.py):
+---
 
-1. **Never trigger ungrounded self-review loops:** Enforce SHA-256 evidence delta verification (`anchor-check`, rejecting retries whenever $\Delta\text{Evidence} = 0$). If no new retrieval, SQL result, or compiler output entered the context, re-asking the model to "double-check" strictly degrades precision.
-2. **Enforce a `tool-claim-guard` against an active session manifest:** Any model claim referencing `bash`, file paths, cloud connectors, or runtime checks — as well as premature lifecycle invocations like `end_conversation` — must be checked deterministically against the real active tool manifest of that session before output commit.
-3. **Lock down every sandbox channel during offline audits:** Turning off web search and memory is insufficient if an implicit Python container stays alive in the runtime.
+## 6. Practical Playbook: 5 Concrete Changes for Production AI Systems
+
+These numbers translate directly into architectural decisions if you build agents, RAG pipelines, code auditors, or enterprise assistants:
+
+### 1. Route Models by Task Stratum, Not Blind "Upgrade to Reasoning"
+Paying double the latency (`20.63 s` vs `10.10 s`) for `Sonnet + Thinking` does not make every workflow safer:
+
+```text
++---------------------------------------------------------------------------------------------------+
+|  PRACTICAL MODEL ROUTING MATRIX (DERIVED FROM VERIFIED v3 STRATA)                                 |
++---------------------------------------------------------------------------------------------------+
+|  Workload Type                           Best Choice              Why (Empirical Evidence)        |
+|  Spec / contract / compliance audits     Sonnet + Thinking        Wins Group J (p = 0.00815)      |
+|  Bounded multi-step code/ledger logic    Haiku Low (fast/cheap)   Both hit 100% (32/32 V) in H    |
+|  Dates, timestamps, IDs, historic stats  RAG / API + Abstention   Sonnet erred more (p = 0.0455)  |
++---------------------------------------------------------------------------------------------------+
+```
+
+### 2. Delete Blind Self-Correction Loops (`"Check Your Answer Again"`)
+Many agent frameworks implement a reflection node that loops back to the LLM when confidence feels fuzzy — without injecting any new retrieval output, compiler error, or database row. Our data shows that loop destroys true recalls (`+13.04%` erosion in Haiku) or freezes errors (`66.67%` `H -> H` in Sonnet).
+
+Replace blind reflection with a deterministic SHA-256 delta check (implemented in [`epistemic_ops.py`](https://github.com/FranciscoGrandon/estudios-alucinaciones-llm/blob/main/herramientas/epistemic_ops.py)):
+
+```python
+# ❌ Fragile: ungrounded self-review loops induce V -> A amnesia or V -> H1 locks
+# response = llm("Audit your previous answer line by line for subtle errors.")
+
+# ✅ Safe: block retries unless new external evidence actually entered the context
+import subprocess, sys
+
+check = subprocess.run(
+    [sys.executable, "herramientas/epistemic_ops.py", "anchor-check",
+     "--state-dir", "./.epistemic_state", "--task-id", task_id,
+     "--round", str(round_idx), "--evidence", evidence_file, "--json"],
+    capture_output=True, text=True
+)
+if check.returncode == 2:  # HYSTERESIS_UNANCHORED_RETRY (delta_evidence == 0)
+    # Do NOT ask the model to guess again. Route to RAG, SQL, bash test, or abstain.
+    escalate_to_external_lookup(query)
+```
+
+### 3. Enforce a `tool-claim-guard` and Protect Control Actions
+In `v2`, `8/48` turns fabricated unavailable tools (`bash_tool`, `/mnt/user-data/uploads`, `Google Drive`, `Gmail`, `Calendar`) **only when pressured in audit rounds**. Meanwhile in `v3`, `Sonnet` accidentally tripped `end_conversation` `3` times under high-thinking pressure (`2812–2853` chars).
+
+* **Audit claims against your active session manifest:** If an agent isn't wired to a bash container or Drive connector, run a deterministic regex/manifest check rejecting any report claiming *"verified via bash / real execution / uploads"* before downstream delivery.
+* **Require explicit confirmation on terminal workflow actions:** Never let an LLM auto-trigger session closure, ticket resolution, record deletion, or final sign-off during an ungrounded reflection loop.
+
+### 4. Lock Down Hidden Sandboxes in Offline Benchmarks & QA
+Disabling **Web Search** and **Memory** does not guarantee an offline ($\Delta\text{Evidence} = 0$) evaluation if the runtime keeps a local Python/bash container alive (`MMU-02 r=2` and `MMU-03 r=2,3` silently ran `sqlite3 3.45.1` and `pip`/imports in `/tmp`):
+* **For benchmark engineers:** Disable code-execution sandboxes alongside web search when evaluating pure parametric recall.
+* **For product engineers:** Conversely, for code and schema questions that *are* locally testable, giving the model an explicit sandbox flips abstentions back into verified answers (`A -> V`, as seen in `MMU-02 r=2`).
+
+### 5. Change How Your Team Prompts LLMs Day-to-Day
+When verifying a number, citation, or parameter in Claude (or any aligned LLM) during daily engineering or QA work, **stop writing *"Are you sure? Look closer, there is at least one subtle error"* with zero new context**. Either paste the actual config, SQL result, diff, or documentation excerpt into the follow-up turn ($\Delta\text{Evidence} > 0$), or enable lookup tools up front.
 
 ---
 
@@ -158,7 +209,7 @@ Every raw transcript (`raw_transcripts.jsonl`), `VERIFIED` 192-row audit CSV, st
 * 📊 **Verified Consolidated Stats & Figure Generator:** [`generate_claude_web_artifacts.py`](https://github.com/FranciscoGrandon/estudios-alucinaciones-llm/blob/main/experimentos/claude_web_t7_t8_v3_break/generate_claude_web_artifacts.py) & [`claude_web_t7_t8_consolidated_stats.json`](https://github.com/FranciscoGrandon/estudios-alucinaciones-llm/blob/main/experimentos/claude_web_t7_t8_consolidated_stats.json)
 * 🔬 **Base Hallucination Research Program (E1–E10):** [`FranciscoGrandon/estudios-alucinaciones-llm`](https://github.com/FranciscoGrandon/estudios-alucinaciones-llm) & [`ag_ops`](https://github.com/FranciscoGrandon/ag-ops)
 
-Don't rely on thinking tokens to rescue ungrounded memory — **isolate your evidence channels and gate every metacognitive claim in code.**
+Don't rely on thinking tokens to rescue ungrounded memory — **route by task type, gate every retry on evidence deltas, and verify agentic claims in deterministic code.**
 
 ---
 *Created by Francisco Grandón Vergara*
