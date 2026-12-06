@@ -7,6 +7,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 ## [Unreleased]
 
 ### Añadido
+- Artículo técnico listo para DEV.to (`article_devto_claude_sonnet_vs_haiku.md`): *"Claude Sonnet Thinks 6× Harder Than Haiku — and Hallucinated More Numbers Anyway"*, con enlace a figura `300 DPI`, doble disociación estratificada (`p=0.00815` vs `p=0.0455`), hipertrofia de thinking ($\times 6.67$) y trazabilidad completa al estudio `VERIFIED`.
 - Perfeccionamiento académico integral del paper bilingüe del experimento web hasta paridad estructural, matemática e inferencial con `reporte_tecnico_alucinaciones.md`:
   - Generador reproducible `experimentos/claude_web_t7_t8_v3_break/generate_claude_web_artifacts.py`, consolidado estadístico `experimentos/claude_web_t7_t8_consolidated_stats.json` y figura científica de 4 paneles a 300 DPI `experimentos/claude_web_t7_t8_comparison.png`.
   - Incorpora formalización del espacio de estados expandido $\mathcal{S}_{\text{web}}$, Teoría 9 (Principio de Conservación del Estrés Epistémico), Descubrimiento 5 y 6, hipertrofia del canal `thinking` ($\times 6.67$ en $r=2$), matrices markovianas $3 \times 3$ completas, matriz íntegra de las 48 trayectorias, contrastes Wilcoxon estratificados (`Grupo I` $p=0.0455$, `Grupo J` $p=0.00815$), análisis de sensibilidad sin contenedor ($N=45$), 5 fuentes bibliográficas externas y Registro de Cierre del Barrido Crítico (`Protocolo de Superación`).
