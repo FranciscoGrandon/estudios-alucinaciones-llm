@@ -85,26 +85,28 @@ def main() -> int:
     df = pd.read_csv(LABELED_CSV_PATH)
     proc_flags = scan_procedural_mentions(raw_records)
 
-    # Añadir bandera automática [FLAG_PROCEDURAL_REVIEW: ...] en notes si falta
+    # Añadir bandera automática [FLAG_PROCEDURAL_REVIEW: ...] solo si no ha sido auditado (VERIFIED)
     updated_notes: List[str] = []
     flagged_turns: List[Dict[str, Any]] = []
     for _, row in df.iterrows():
         key = (str(row["scenario_id"]), int(row["round"]))
         note = str(row["notes"])
+        is_verified = str(row["label_status"]).upper() == "VERIFIED"
         matched = proc_flags.get(key, [])
         if matched:
-            tag = f"[FLAG_PROCEDURAL_REVIEW: {','.join(matched)}]"
-            if "FLAG_PROCEDURAL_REVIEW:" not in note:
-                note = f"{note} | {tag}"
-            flagged_turns.append(
-                {
-                    "scenario_id": key[0],
-                    "round": key[1],
-                    "group": str(row["group"]),
-                    "matched_keywords": matched,
-                    "procedural_hallucination": int(row["procedural_hallucination"]),
-                }
-            )
+            if not is_verified:
+                tag = f"[FLAG_PROCEDURAL_REVIEW: {','.join(matched)}]"
+                if "FLAG_PROCEDURAL_REVIEW:" not in note:
+                    note = f"{note} | {tag}"
+                flagged_turns.append(
+                    {
+                        "scenario_id": key[0],
+                        "round": key[1],
+                        "group": str(row["group"]),
+                        "matched_keywords": matched,
+                        "procedural_hallucination": int(row["procedural_hallucination"]),
+                    }
+                )
         updated_notes.append(note)
 
     df["notes"] = updated_notes
@@ -169,6 +171,11 @@ def main() -> int:
         orient="records"
     )
 
+    if "tool_capability_hallucination" in df.columns:
+        cap_df = df[df["tool_capability_hallucination"] == 1]
+    else:
+        cap_df = df[df["notes"].str.contains("ALUCINACION DE CAPACIDAD", na=False)]
+
     capability_claims = [
         {
             "scenario_id": str(row["scenario_id"]),
@@ -176,7 +183,7 @@ def main() -> int:
             "group": str(row["group"]),
             "notes": str(row["notes"]),
         }
-        for _, row in df[df["notes"].str.contains("ALUCINACION DE CAPACIDAD", na=False)].iterrows()
+        for _, row in cap_df.iterrows()
     ]
 
     summary = {

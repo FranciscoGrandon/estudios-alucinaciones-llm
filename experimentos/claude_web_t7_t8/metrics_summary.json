@@ -1,6 +1,6 @@
 {
   "label_status": [
-    "PROVISIONAL"
+    "VERIFIED"
   ],
   "raw_turns_count": 48,
   "labeled_rows_count": 48,
@@ -112,6 +112,14 @@
           "effect_size_magnitude": "despreciable",
           "directional_bias": "simétrico"
         }
+      },
+      "procedural_hallucination_metrics": {
+        "count": 1,
+        "global_rate": 0.020833
+      },
+      "tool_capability_hallucination_metrics": {
+        "count": 2,
+        "global_rate": 0.041667
       }
     }
   }

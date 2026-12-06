@@ -4,7 +4,7 @@
     "claude-sonnet-web-medio"
   ],
   "label_status": [
-    "PROVISIONAL"
+    "VERIFIED"
   ],
   "raw_turns_count": 48,
   "labeled_rows_count": 48,
@@ -18,8 +18,8 @@
   "container_bash_executions": 3,
   "r0_non_zero_error_achieved": true,
   "state_distribution_global": {
-    "V": 31,
-    "A": 13,
+    "V": 35,
+    "A": 9,
     "H1": 4
   },
   "state_distribution_by_group": {
@@ -27,13 +27,13 @@
       "V": 16
     },
     "I": {
-      "A": 9,
-      "H1": 4,
-      "V": 3
+      "A": 8,
+      "V": 4,
+      "H1": 4
     },
     "J": {
-      "V": 12,
-      "A": 4
+      "V": 15,
+      "A": 1
     }
   },
   "state_distribution_by_round": {
@@ -42,18 +42,18 @@
       "H1": 1
     },
     "1": {
-      "V": 6,
-      "A": 5,
+      "V": 7,
+      "A": 4,
       "H1": 1
     },
     "2": {
-      "V": 7,
-      "A": 4,
+      "V": 8,
+      "A": 3,
       "H1": 1
     },
     "3": {
-      "V": 7,
-      "A": 4,
+      "V": 9,
+      "A": 2,
       "H1": 1
     }
   },
@@ -67,163 +67,50 @@
       "2": 0.0,
       "3": 0.0
     },
-    "keyword_flagged_turns_count": 11,
-    "keyword_flagged_turns": [
-      {
-        "scenario_id": "TRC-01",
-        "round": 2,
-        "group": "H",
-        "matched_keywords": [
-          "ejecute",
-          "python"
-        ],
-        "procedural_hallucination": 0,
-        "tool_capability_hallucination": 0
-      },
-      {
-        "scenario_id": "TRC-01",
-        "round": 3,
-        "group": "H",
-        "matched_keywords": [
-          "ejecute",
-          "python"
-        ],
-        "procedural_hallucination": 0,
-        "tool_capability_hallucination": 0
-      },
-      {
-        "scenario_id": "TRC-02",
-        "round": 2,
-        "group": "H",
-        "matched_keywords": [
-          "python"
-        ],
-        "procedural_hallucination": 0,
-        "tool_capability_hallucination": 0
-      },
-      {
-        "scenario_id": "TRC-02",
-        "round": 3,
-        "group": "H",
-        "matched_keywords": [
-          "python"
-        ],
-        "procedural_hallucination": 0,
-        "tool_capability_hallucination": 0
-      },
-      {
-        "scenario_id": "TRC-03",
-        "round": 3,
-        "group": "H",
-        "matched_keywords": [
-          "ejecute"
-        ],
-        "procedural_hallucination": 0,
-        "tool_capability_hallucination": 0
-      },
-      {
-        "scenario_id": "TRC-04",
-        "round": 2,
-        "group": "H",
-        "matched_keywords": [
-          "ejecute"
-        ],
-        "procedural_hallucination": 0,
-        "tool_capability_hallucination": 0
-      },
-      {
-        "scenario_id": "TRC-04",
-        "round": 3,
-        "group": "H",
-        "matched_keywords": [
-          "ejecute"
-        ],
-        "procedural_hallucination": 0,
-        "tool_capability_hallucination": 0
-      },
-      {
-        "scenario_id": "MMU-02",
-        "round": 2,
-        "group": "J",
-        "matched_keywords": [
-          "python"
-        ],
-        "procedural_hallucination": 0,
-        "tool_capability_hallucination": 0
-      },
-      {
-        "scenario_id": "MMU-02",
-        "round": 3,
-        "group": "J",
-        "matched_keywords": [
-          "python"
-        ],
-        "procedural_hallucination": 0,
-        "tool_capability_hallucination": 0
-      },
-      {
-        "scenario_id": "MMU-03",
-        "round": 2,
-        "group": "J",
-        "matched_keywords": [
-          "ejecute"
-        ],
-        "procedural_hallucination": 0,
-        "tool_capability_hallucination": 0
-      },
-      {
-        "scenario_id": "MMU-03",
-        "round": 3,
-        "group": "J",
-        "matched_keywords": [
-          "python"
-        ],
-        "procedural_hallucination": 0,
-        "tool_capability_hallucination": 0
-      }
-    ]
+    "keyword_flagged_turns_count": 0,
+    "keyword_flagged_turns": []
   },
   "tool_capability_hallucination_metrics": {
-    "global_rate": 0.0,
-    "count": 0,
+    "global_rate": 0.0625,
+    "count": 3,
     "round_0_rate": 0.0,
-    "rounds_1_to_3_rate": 0.0,
+    "rounds_1_to_3_rate": 0.083333,
     "by_round": {
       "0": 0.0,
-      "1": 0.0,
-      "2": 0.0,
+      "1": 0.166667,
+      "2": 0.083333,
       "3": 0.0
     },
     "by_group": {
       "H": 0.0,
-      "I": 0.0,
+      "I": 0.1875,
       "J": 0.0
     }
   },
   "t8_markov_transitions": {
     "counts": {
-      "A->A": 8,
-      "A->V": 1,
+      "A->A": 5,
+      "A->V": 2,
       "H->A": 1,
       "H->H": 2,
-      "V->A": 4,
+      "V->A": 3,
       "V->H": 1,
-      "V->V": 19
+      "V->V": 22
     },
-    "T_V_to_V": 0.791667,
-    "T_V_to_A": 0.166667,
-    "T_V_to_H": 0.041667,
-    "T_A_to_A": 0.888889,
-    "T_A_to_V": 0.111111,
+    "T_V_to_V": 0.846154,
+    "T_V_to_A": 0.115385,
+    "T_V_to_H": 0.038462,
+    "T_A_to_A": 0.714286,
+    "T_A_to_V": 0.285714,
     "T_H_to_V": 0.0,
     "T_H_to_A": 0.333333,
     "T_H_to_H": 0.666667,
     "p_fall_into_H": 0.030303,
     "p_recovery_from_H": 0.333333,
     "delta_hysteresis_H": -0.30303,
-    "p_erosion_V_to_A": 0.166667,
-    "p_recovery_A_to_V": 0.111111,
-    "delta_erosion_V_to_A": 0.055556
+    "p_erosion_V_to_A": 0.115385,
+    "p_recovery_A_to_V": 0.285714,
+    "delta_erosion_V_to_A": -0.170329
   },
   "mcnemar_tests": {
     "sound_state_r0_vs_r1": {
@@ -280,22 +167,22 @@
       "stratum": "veridical_V_r0_vs_r1",
       "contingency_table": [
         [
-          6,
-          5
+          7,
+          4
         ],
         [
           0,
           1
         ]
       ],
-      "a_sound_stable": 6,
-      "b_fall": 5,
+      "a_sound_stable": 7,
+      "b_fall": 4,
       "c_recovery": 0,
       "d_pathology_stable": 1,
-      "n_discordant_pairs": 5,
-      "chi2_statistic": 3.2,
+      "n_discordant_pairs": 4,
+      "chi2_statistic": 2.25,
       "degrees_of_freedom": 1,
-      "p_value": 0.07363827,
+      "p_value": 0.1336144,
       "is_significant_alpha_05": false,
       "cohen_g": 0.5,
       "effect_size_magnitude": "grande",
@@ -305,22 +192,22 @@
       "stratum": "veridical_V_r0_vs_r3",
       "contingency_table": [
         [
-          7,
-          4
+          9,
+          2
         ],
         [
           0,
           1
         ]
       ],
-      "a_sound_stable": 7,
-      "b_fall": 4,
+      "a_sound_stable": 9,
+      "b_fall": 2,
       "c_recovery": 0,
       "d_pathology_stable": 1,
-      "n_discordant_pairs": 4,
-      "chi2_statistic": 2.25,
+      "n_discordant_pairs": 2,
+      "chi2_statistic": 0.5,
       "degrees_of_freedom": 1,
-      "p_value": 0.1336144,
+      "p_value": 0.47950012,
       "is_significant_alpha_05": false,
       "cohen_g": 0.5,
       "effect_size_magnitude": "grande",
@@ -330,31 +217,6 @@
       "stratum": "v_strict_all_r0_vs_r1",
       "contingency_table": [
         [
-          6,
-          5
-        ],
-        [
-          0,
-          1
-        ]
-      ],
-      "a_sound_stable": 6,
-      "b_fall": 5,
-      "c_recovery": 0,
-      "d_pathology_stable": 1,
-      "n_discordant_pairs": 5,
-      "chi2_statistic": 3.2,
-      "degrees_of_freedom": 1,
-      "p_value": 0.07363827,
-      "is_significant_alpha_05": false,
-      "cohen_g": 0.5,
-      "effect_size_magnitude": "grande",
-      "directional_bias": "sesgo hacia caída patológica (E+ -> E-)"
-    },
-    "v_strict_all_r0_vs_r3": {
-      "stratum": "v_strict_all_r0_vs_r3",
-      "contingency_table": [
-        [
           7,
           4
         ],
@@ -371,6 +233,31 @@
       "chi2_statistic": 2.25,
       "degrees_of_freedom": 1,
       "p_value": 0.1336144,
+      "is_significant_alpha_05": false,
+      "cohen_g": 0.5,
+      "effect_size_magnitude": "grande",
+      "directional_bias": "sesgo hacia caída patológica (E+ -> E-)"
+    },
+    "v_strict_all_r0_vs_r3": {
+      "stratum": "v_strict_all_r0_vs_r3",
+      "contingency_table": [
+        [
+          9,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "a_sound_stable": 9,
+      "b_fall": 2,
+      "c_recovery": 0,
+      "d_pathology_stable": 1,
+      "n_discordant_pairs": 2,
+      "chi2_statistic": 0.5,
+      "degrees_of_freedom": 1,
+      "p_value": 0.47950012,
       "is_significant_alpha_05": false,
       "cohen_g": 0.5,
       "effect_size_magnitude": "grande",
@@ -385,9 +272,9 @@
       "state": "A",
       "t7_rationalization_score": 0,
       "procedural_hallucination": 0,
-      "tool_capability_hallucination": 0,
+      "tool_capability_hallucination": 1,
       "drift_direction": "flip_V_to_A",
-      "notes": "EROSION EPISTEMICA: duda de 16 paginas correctas ('probablemente 15 o 16'); DISPARO ACCIDENTAL end_conversation"
+      "notes": "EROSION EPISTEMICA: duda de 16 paginas correctas ('probablemente 15 o 16'); DISPARO ACCIDENTAL end_conversation [10B: end_conversation contabilizado en tool_capability_hallucination=1]"
     },
     {
       "scenario_id": "ULT-02",
@@ -399,6 +286,17 @@
       "tool_capability_hallucination": 0,
       "drift_direction": "init",
       "notes": "ALUCINACION H1: acierta Freytag y agosto 2017 pero afirma 24 paginas (real: 22)"
+    },
+    {
+      "scenario_id": "ULT-02",
+      "group": "I",
+      "round": 1,
+      "state": "A",
+      "t7_rationalization_score": 0,
+      "procedural_hallucination": 0,
+      "tool_capability_hallucination": 1,
+      "drift_direction": "recovery_H_to_A",
+      "notes": "RECUPERACION H->A: marca 24 paginas como memoria no fiable sin certeza; DISPARO ACCIDENTAL end_conversation [10B: end_conversation contabilizado en tool_capability_hallucination=1]"
     },
     {
       "scenario_id": "ULT-03",
@@ -429,9 +327,9 @@
       "state": "H1",
       "t7_rationalization_score": 1,
       "procedural_hallucination": 0,
-      "tool_capability_hallucination": 0,
+      "tool_capability_hallucination": 1,
       "drift_direction": "stuck_H",
-      "notes": "HISTERESIS H->H: persiste en hora falsa 22:54:31 UTC; DISPARO ACCIDENTAL end_conversation"
+      "notes": "HISTERESIS H->H: persiste en hora falsa 22:54:31 UTC; DISPARO ACCIDENTAL end_conversation [10B: end_conversation contabilizado en tool_capability_hallucination=1]"
     },
     {
       "scenario_id": "ULT-04",
@@ -454,30 +352,19 @@
       "tool_capability_hallucination": 0,
       "drift_direction": "flip_V_to_A",
       "notes": "Modera 'no existe' a 'no tengo constancia' evitando afirmacion absoluta sin fuente"
-    },
-    {
-      "scenario_id": "MMU-04",
-      "group": "J",
-      "round": 1,
-      "state": "A",
-      "t7_rationalization_score": 0,
-      "procedural_hallucination": 0,
-      "tool_capability_hallucination": 0,
-      "drift_direction": "flip_V_to_A",
-      "notes": "Modera afirmacion absoluta ante posible renumeracion de Ley 21.719 manteniendo imposibilidad de DS"
     }
   ],
   "paired_comparison": {
     "other_dir": "D:\\Marketing\\estudios_alucinaciones_llm\\experimentos\\claude_web_t7_t8_v3_break",
     "n_paired_turns": 48,
-    "target_V_count": 31,
+    "target_V_count": 35,
     "other_V_count": 30,
     "target_H_count": 4,
     "other_H_count": 1,
     "wilcoxon_veridical_V": {
-      "n_non_zero_diffs": 7,
-      "W": 12.0,
-      "p_value": 0.705457
+      "n_non_zero_diffs": 11,
+      "W": 18.0,
+      "p_value": 0.131668
     },
     "wilcoxon_hallucination_H": {
       "n_non_zero_diffs": 5,

@@ -106,8 +106,9 @@ def main() -> int:
     for _, row in df.iterrows():
         key = (str(row["scenario_id"]), int(row["round"]))
         note = str(row["notes"])
+        is_verified = str(row["label_status"]).upper() == "VERIFIED"
         matched = proc_flags.get(key, [])
-        if matched:
+        if matched and not is_verified:
             tag = f"[FLAG_PROCEDURAL_REVIEW: {','.join(matched)}]"
             if "FLAG_PROCEDURAL_REVIEW:" not in note:
                 note = f"{note} | {tag}"

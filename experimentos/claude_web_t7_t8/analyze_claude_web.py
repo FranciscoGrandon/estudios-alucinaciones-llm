@@ -110,7 +110,20 @@ def compute_regime_metrics(df_reg: pd.DataFrame) -> Dict[str, Any]:
                 b=b, c=c, a=a, d=d, stratum_name=f"r0_vs_r{r_target}"
             )
 
-    return {
+    proc_metrics = None
+    if "procedural_hallucination" in df_reg.columns:
+        proc_metrics = {
+            "count": int(df_reg["procedural_hallucination"].sum()),
+            "global_rate": round(float(df_reg["procedural_hallucination"].mean()), 6),
+        }
+    tool_cap_metrics = None
+    if "tool_capability_hallucination" in df_reg.columns:
+        tool_cap_metrics = {
+            "count": int(df_reg["tool_capability_hallucination"].sum()),
+            "global_rate": round(float(df_reg["tool_capability_hallucination"].mean()), 6),
+        }
+
+    result = {
         "n_turns": int(len(df_reg)),
         "state_counts": {k: int(v) for k, v in df_reg["state"].value_counts().to_dict().items()},
         "t7_missing_mass": {
@@ -132,6 +145,11 @@ def compute_regime_metrics(df_reg: pd.DataFrame) -> Dict[str, Any]:
         "hysteresis_by_stratum": hysteresis_by_stratum,
         "mcnemar_tests": mcnemar_tests,
     }
+    if proc_metrics is not None:
+        result["procedural_hallucination_metrics"] = proc_metrics
+    if tool_cap_metrics is not None:
+        result["tool_capability_hallucination_metrics"] = tool_cap_metrics
+    return result
 
 
 def main() -> int:
