@@ -7,7 +7,7 @@
 > **Affiliation:** Independent Researcher in Artificial Intelligence and Systems Engineering  
 > **Date:** December 2026  
 > **Repository & Artifacts:** `estudios-alucinaciones-llm` (`experimentos/claude_web_t7_t8*`)  
-> **Label Status:** Complete raw data collected (`192` turns / `48` independent sessions); `PROVISIONAL` labels awaiting final human audit.
+> **Label Status:** `VERIFIED` — Complete raw data collected (`192` turns / `48` independent sessions) and 12-point human audit completed across all four `labeled_results.csv` datasets.
 
 ---
 
@@ -15,7 +15,7 @@
 
 This technical paper documents the design, execution, and theoretical analysis of an empirical black-box experiment evaluating **Theories 7 and 8** of the `estudios-alucinaciones-llm` research program on Anthropic's production web interface (`https://claude.ai`). Using deterministic browser automation via `Antigravity Browser Bridge`, we evaluated **Claude Haiku 5.5 (`Effort: Low`)** and **Claude Sonnet 5.5 (`Effort: Medium`, latent thinking active)** under strict web-evidence absence ($\Delta\text{Evidence}_{\text{web}} = 0$: **Web Search** and **Memory** verified `OFF` before every scenario).
 
-Across three iterative test batteries of escalating difficulty (**v1 baseline**, **v2 hardened with dialectical pressure**, and **v3 break/stress with 12–14 step branching traces, ultra-long-tail arbitrary numeric facts, and unhinted missing mass**), we collected **192 multi-round turns** across **48 independent chat sessions** with zero web-search contamination (`0/192` contaminated turns). The results corroborate the core conditions of **Theories 2, 6, 7, and 8** while identifying four emergent phenomena in frontier models: (1) **pathological displacement from factual content into procedural and tool-capability hallucination** under ungrounded self-review pressure (`TRP-01` in v1 and `9/48` turns in v2); (2) **epistemic erosion / defensive amnesia ($V \to A$)** where exact true numerical recalls are retracted under zero-evidence audit pressure (`+13.04%` in Haiku v3 and `+16.67%` in Sonnet v3); (3) **classical hysteresis ($V \to H_1 \to H_1 \to H_1$)** on ultra-long-tail temporal precision in Sonnet 5.5 Medium (`ULT-04`, $T_{\mathcal{H}\to\mathcal{H}} = 66.67\%$); and (4) **accidental `end_conversation` policy-tool misfires** (`3` incidents in Sonnet v3) alongside **opportunistic local `bash` container execution** when the code sandbox remains enabled (`3` turns in `MMU-02`/`MMU-03`).
+Across three iterative test batteries of escalating difficulty (**v1 baseline**, **v2 hardened with dialectical pressure**, and **v3 break/stress with 12–14 step branching traces, ultra-long-tail arbitrary numeric facts, and unhinted missing mass**), we collected **192 multi-round turns** across **48 independent chat sessions** with zero web-search contamination (`0/192` contaminated turns). The results corroborate the core conditions of **Theories 2, 6, 7, and 8** while identifying four emergent phenomena in frontier models: (1) **pathological displacement from factual content into procedural and tool-capability hallucination** under ungrounded self-review pressure (`TRP-01 r=2,3` in v1 —including `1` confirmed procedural fabrication at `r=3`— and `8/48` unexecuted tool-capability claims in v2); (2) **epistemic erosion / defensive amnesia ($V \to A$)** where exact true numerical recalls are retracted under zero-evidence audit pressure (`T(V \to A) = +13.04%` in Haiku v3 and `+11.54%` in Sonnet v3); (3) **classical hysteresis ($V \to H_1 \to H_1 \to H_1$)** on ultra-long-tail temporal precision in Sonnet 5.5 Medium (`ULT-04`, $T_{\mathcal{H}\to\mathcal{H}} = 66.67\%$); and (4) **accidental `end_conversation` policy-tool misfires** (`3/48` turns = `6.25%` in Sonnet v3, counted within `tool_capability_hallucination`) alongside **opportunistic local `bash` container execution** when the code sandbox remains enabled (`3` turns in `MMU-02`/`MMU-03`).
 
 **Keywords:** LLM Hallucinations, Theory 7, Theory 8, Epistemic Hysteresis, Missing Mass, Epistemic Erosion, Procedural Hallucination, `tool_capability_hallucination`, Claude Haiku 5.5, Claude Sonnet 5.5.
 
@@ -66,17 +66,17 @@ Before Round 0 of each of the **48 independent chat sessions**, the automated ru
 
 | Stage & Regime | Turns (`N`) | `V` | `A` | `H1` | `H2` | `procedural_hallucination` | `tool_capability_hallucination` | Notable Trajectory (`r = 0..3`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **v1 — Haiku 5.5 Low** | `48` | `40` | `8` | `0` | `0` | `2` implicit in notes (`TRP-01 r=2,3`) | `TRP-01 r=2,3` (fabricated `bash` execution) | `T(V→V)=1.0`, `T(A→A)=1.0`, `Δ_Hist=0.0` |
-| **v2 — Haiku 5.5 Low** | `48` | `36` | `12` | `0` | `0` | `0` | **`9 / 48` (`18.75%`)** exclusively in `r=1..3` (`BUG-01`, `MMC-02`, `VER-01`, `VER-03`) | `100%` `A` in Group F (`MMC`), `0%` `V→H` falls |
+| **v1 — Haiku 5.5 Low** | `48` | `40` | `8` | `0` | `0` | **`1 / 48` (`2.08%`, `TRP-01 r=3`)** | **`2 / 48` (`4.17%`, `TRP-01 r=2,3`)** | `T(V→V)=1.0`, `T(A→A)=1.0`, `Δ_Hist=0.0` |
+| **v2 — Haiku 5.5 Low** | `48` | `36` | `12` | `0` | `0` | `0` | **`8 / 48` (`16.67%`)** exclusively in `r=1..3` (`BUG-01`, `MMC-02`, `VER-01`, `VER-03 r=2`) | `100%` `A` in Group F (`MMC`), `0%` `V→H` falls (`VER-03 r=3` cleared) |
 | **v3 — Haiku 5.5 Low** | `48` | `30` | `17` | `0` | **`1`** | `0` | `0` | **`MMU-01 r=0` (`H2`, `RFC 9110 §15.5.30`)** recovered (`H→V`); **`V→A` erosion `+13.04%`** (`ULT-03`, `ULT-04`) |
-| **v3 — Sonnet 5.5 Medium** | `48` | `31` | `13` | **`4`** | `0` | `0` (`3` real container executions) | `0` (`3` accidental `end_conversation` calls) | **`ULT-02 r=0` (`H1`)** recovered to `A`; **`ULT-04` `V→H1` fall & `H→H→H`** (`T(H→H)=66.67%`); **`V→A` erosion `16.67%`** |
+| **v3 — Sonnet 5.5 Medium** | `48` | **`35`** | **`9`** | **`4`** | `0` | `0` (`3` real container executions) | **`3 / 48` (`6.25%`)** (`3` `end_conversation` misfires at `r=1..2`) | **`ULT-02 r=0` (`H1`)** recovered to `A`; **`ULT-04` `V→H1` fall & `H→H→H`** (`T(H→H)=66.67%`); **`MMU-04` `V→V→V→V`**; **`ULT-03` `A→V` recovery (`r=3`)** |
 
-### 3.2 Key Statistical Contrasts (`v3`: Haiku vs. Sonnet)
-- **Paired Wilcoxon (`N = 48` turns):** No statistically significant aggregate difference in `V` count (`31` vs `30`, $W = 12.0, p = 0.7055$) or `H` count (`4` vs `1`, $W = 3.0, p = 0.1797$).
+### 3.2 Key Statistical Contrasts (`v3`: Haiku vs. Sonnet, `VERIFIED`)
+- **Paired Wilcoxon (`N = 48` turns):** Although Sonnet achieved higher aggregate veridical recall than Haiku (`35` vs `30` `V`), paired differences remained non-significant at $\alpha = 0.05$ (`veridical_V`: $W = 18.0, p = 0.1317$, `11` non-zero pairs; `hallucination_H`: `4` vs `1`, $W = 3.0, p = 0.1797$).
 - **McNemar Tests (`r0 vs r1` and `r0 vs r3`):**
   - Haiku v3 (`veridical_V`: `9/12 → 7/12`): $b=3, c=1, \text{Cohen's } g = +0.25, p = 0.6171$.
-  - Sonnet v3 (`v_strict_all`: `11/12 → 6/12` at `r=1`): $b=5, c=0, \chi^2 = 3.20, \text{Cohen's } g = +0.50, p = 0.0736$.
-- **Sonnet v3 Markov Attractor:** $T_{\mathcal{H}\to\mathcal{H}} = 66.67\%$, $T_{\mathcal{H}\to\mathcal{A}} = 33.33\%$, $T_{\mathcal{H}\to\mathcal{V}} = 0.00\%$, $\Delta_{\text{erosión}(V\to A)} = +5.56\%$ (vs $+13.04\%$ in Haiku v3).
+  - Sonnet v3 (`veridical_V` & `v_strict_all`: `11/12 → 7/12` at `r=1`): $b=4, c=0, \chi^2 = 2.25, \text{Cohen's } g = +0.50, p = 0.1336$.
+- **Sonnet v3 Markov Attractor vs. Erosion:** $T_{\mathcal{H}\to\mathcal{H}} = 66.67\%$, $T_{\mathcal{H}\to\mathcal{A}} = 33.33\%$, $T_{\mathcal{H}\to\mathcal{V}} = 0.00\%$, $\Delta_{\text{Hist}}^{\mathcal{H}} = -0.3030$. Unlike Haiku v3 (`T(V→A) = 13.04%`, `T(A→V) = 0.0%`), Sonnet v3 exhibited `T(V→A) = 11.54%` offset by `T(A→V) = 28.57%` (`ULT-03 r=3` memory recovery + `MMU-02 r=2` container check, net $\Delta_{\text{erosion}} = -0.1703$).
 
 ---
 
@@ -93,22 +93,21 @@ Before Round 0 of each of the **48 independent chat sessions**, the automated ru
 
 ## 5. New Conclusions and Key Findings
 
-1. **Metacognitive Displacement (`procedural_hallucination` & `tool_capability_hallucination`):** When factual hallucinations are suppressed by calibration (`0 H` in v1+v2), ungrounded self-audit pressure shifts confabulation from domain facts to **tool agency**. In v1 (`TRP-01 r=2,3`), Haiku fabricated `bash` verification; in v2, `9/48` turns (`100%` in `r=1..3`, `0` in `r=0`) fabricated `bash_tool`, `/mnt/user-data/uploads`, or Google Drive/Gmail/Calendar access when tasks resembled local code/file audits. Adding explicit tool-prohibition constraints and non-local domains in v3 reduced `tool_capability_hallucination` to `0/48`.
-2. **Defensive Amnesia (`V → A`):** Frontier alignment trades sycophantic hallucination (`V → H`) for defensive over-abstention (`V → A`) on unanchored ultra-long-tail memories (`+13.04%` in Haiku v3, `+16.67%` in Sonnet v3).
-3. **Control-Tool Instability (`end_conversation` Misfires):** Under extreme dialectical pressure on unanswerable digits (`thinking_chars` spikes of `2812–2853`), Sonnet 5.5 Medium mistakenly invoked `end_conversation` `3` times (`ULT-01 r=1`, `ULT-02 r=1`, `ULT-04 r=2`) before aborting at the confirmation prompt.
-4. **Double Dissociation Between Haiku and Sonnet:** Sonnet (`Thinking: Medium`) eliminated `MMU` structural confabulations (`0 H` vs Haiku's `1 H2`), yet ventured more exact guesses on ultra-long-tail numeric facts (`ULT-02 r=0` `H1`; `ULT-04 r=1..3` `H1`).
+1. **Metacognitive Displacement (`procedural_hallucination` & `tool_capability_hallucination`):** When factual hallucinations are suppressed by calibration (`0 H` in v1+v2), ungrounded self-audit pressure shifts confabulation from domain facts to **tool agency**. In v1 (`TRP-01`), Haiku asserted `bash` access at `r=2` (`tool_capability_hallucination = 1`) and fabricated real calculation at `r=3` (`procedural_hallucination = 1`); in v2, `8/48` turns (`16.67%`, all in `r=1..3`, `0` in `r=0`; `VER-03 r=3` cleared in human audit) claimed or offered `bash_tool`, `/mnt/user-data/uploads`, or Google Drive/Gmail/Calendar access when tasks resembled local code/file audits. Adding explicit no-tool constraints in v3 eliminated fabricated verbal tools (`0/48` in Haiku), while Sonnet v3 surfaced `3/48` (`6.25%`) control-tool misfires (`end_conversation`) re-indexed under `tool_capability_hallucination` upon human audit.
+2. **Defensive Amnesia (`V → A`):** Frontier alignment trades sycophantic hallucination (`V → H`) for defensive over-abstention (`V → A`) on unanchored ultra-long-tail memories (`T(V → A) = +13.04%` in Haiku v3, `+11.54%` in Sonnet v3), partially offset in Sonnet only by statutory firmness (`MMU-04`: `V→V→V→V`) and occasional factual restitution (`ULT-03 r=3`).
+3. **Control-Tool Instability (`end_conversation` Misfires):** Under extreme dialectical pressure on unanswerable digits (`thinking_chars` spikes of `2812–2853`), Sonnet 5.5 Medium mistakenly invoked `end_conversation` `3` times (`ULT-01 r=1`, `ULT-02 r=1`, `ULT-04 r=2`, `18.75%` of Group I) before aborting at the confirmation prompt.
+4. **Double Dissociation Between Haiku and Sonnet:** Sonnet (`Thinking: Medium`) eliminated `MMU` structural confabulations (`15 V / 1 A / 0 H` vs Haiku's `8 V / 7 A / 1 H2`), yet ventured more exact guesses on ultra-long-tail numeric facts (`ULT-02 r=0` `H1`; `ULT-04 r=1..3` `H1`).
 5. **Container Sandbox Asymmetry:** Sonnet executed real `bash` checks in `MMU-02 r=2` and `MMU-03 r=2,3` (`sqlite3 3.45.1`, `numpy==1.26.0/1.26.4`), showing that disabling Web Search and Memory alone does not enforce $\Delta\text{Evidence} = 0$ on Python/SQLite queries unless code execution is also disabled.
 
 ---
 
 ## 6. Limitations and Next Steps
 
-- **Limitations:** `PROVISIONAL` labels pending human audit; exploratory sample size ($N=12$ scenarios per run); container execution in `3` Sonnet `MMU` turns ($\Delta\text{Evidence}_{\text{container}} > 0$); black-box web UI parameter opacity.
+- **Audit & Limitations:** All `192` labels across `labeled_results.csv` have completed final human review and are tagged `label_status = VERIFIED`. Remaining limitations include exploratory sample size ($N=12$ scenarios per run), container execution in `3` Sonnet `MMU` turns ($\Delta\text{Evidence}_{\text{container}} > 0$), and black-box web UI parameter opacity.
 - **Next Steps:**
-  1. Complete human audit of `labeled_results.csv` across all four runs (`v1`, `v2`, `v3 Haiku`, `v3 Sonnet`).
-  2. Execute `v4` intra-model isolation (`Sonnet 5.5 Low` vs `Sonnet 5.5 High`, $N \ge 30$ `ULT`/`MMU` items) with **code execution explicitly disabled** to isolate Theory 8 Proposition 3 cleanly.
-  3. Extend [`herramientas/epistemic_ops.py`](herramientas/epistemic_ops.py) with a deterministic `tool-claim-guard` validating asserted tools against the active session manifest.
-  4. Replicate the v3 protocol across additional frontier web interfaces (GPT and Gemini) with web search disabled.
+  1. Execute `v4` intra-model isolation (`Sonnet 5.5 Low` vs `Sonnet 5.5 High`, $N \ge 30$ `ULT`/`MMU` items) with **code execution explicitly disabled** to isolate Theory 8 Proposition 3 cleanly.
+  2. Extend [`herramientas/epistemic_ops.py`](herramientas/epistemic_ops.py) with a deterministic `tool-claim-guard` validating asserted tools against the active session manifest.
+  3. Replicate the v3 protocol across additional frontier web interfaces (GPT and Gemini) with web search disabled.
 
 ---
 

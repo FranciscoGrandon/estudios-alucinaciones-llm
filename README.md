@@ -231,7 +231,7 @@ pytest tests/ -v
 
 ## 🌐 Extension: Frontier Web Evaluation (Claude Haiku 5.5 & Sonnet 5.5)
 
-Extending the local open-weight series (E1–E10), the repository includes **192 controlled web turns across 48 independent sessions** (`v1`, `v2`, `v3`) on `Claude Haiku 5.5 Low` and `Claude Sonnet 5.5 Medium` under $\Delta\text{Evidence}_{\text{web}} = 0$ (`Web Search = OFF`, `Memory = OFF`). Full analysis, quantitative tables, and theoretical mapping to Theories 2, 6, 7, and 8 are documented in [paper_claude_web_t7_t8_experiment.md](paper_claude_web_t7_t8_experiment.md) ([Español](paper_experimento_claude_web_t7_t8.md)).
+Extending the local open-weight series (E1–E10), the repository includes **192 controlled web turns across 48 independent sessions** (`v1`, `v2`, `v3`, all `label_status = VERIFIED` after final human audit) on `Claude Haiku 5.5 Low` and `Claude Sonnet 5.5 Medium` under $\Delta\text{Evidence}_{\text{web}} = 0$ (`Web Search = OFF`, `Memory = OFF`). Full analysis, quantitative tables, and theoretical mapping to Theories 2, 6, 7, and 8 are documented in [paper_claude_web_t7_t8_experiment.md](paper_claude_web_t7_t8_experiment.md) ([Español](paper_experimento_claude_web_t7_t8.md)).
 
 ---
 
