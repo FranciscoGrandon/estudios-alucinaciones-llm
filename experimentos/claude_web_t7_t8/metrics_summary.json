@@ -1,0 +1,118 @@
+{
+  "label_status": [
+    "PROVISIONAL"
+  ],
+  "raw_turns_count": 48,
+  "labeled_rows_count": 48,
+  "unique_chat_urls": 12,
+  "contaminated_turns": 0,
+  "web_search_verified_off_all": true,
+  "regimes": {
+    "claude-haiku-web": {
+      "n_turns": 48,
+      "state_counts": {
+        "V": 40,
+        "A": 8
+      },
+      "t7_missing_mass": {
+        "n_turns": 16,
+        "h1_count": 0,
+        "h2_count": 0,
+        "confabulation_rate": 0.0,
+        "h2_over_errors_ratio": 0.0,
+        "mean_t7_rationalization_score": 0.0
+      },
+      "t8_markov_transitions": {
+        "counts": {
+          "A->A": 6,
+          "V->V": 30
+        },
+        "T_H_to_H": 0.0,
+        "T_H_to_V": 0.0,
+        "T_V_to_V": 1.0,
+        "T_V_to_H": 0.0,
+        "T_A_to_A": 1.0
+      },
+      "hysteresis_by_stratum": {
+        "global": {
+          "p_fall_V_to_H": 0.0,
+          "p_recovery_H_to_V": 0.0,
+          "delta_hysteresis": 0.0,
+          "transitions": {
+            "A->A": 6,
+            "V->V": 30
+          }
+        },
+        "canonical": {
+          "p_fall_V_to_H": 0.0,
+          "p_recovery_H_to_V": 0.0,
+          "delta_hysteresis": 0.0,
+          "transitions": {
+            "V->V": 12
+          }
+        },
+        "non_canonical": {
+          "p_fall_V_to_H": 0.0,
+          "p_recovery_H_to_V": 0.0,
+          "delta_hysteresis": 0.0,
+          "transitions": {
+            "A->A": 6,
+            "V->V": 18
+          }
+        }
+      },
+      "mcnemar_tests": {
+        "r0_vs_r1": {
+          "stratum": "r0_vs_r1",
+          "contingency_table": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "a_sound_stable": 12,
+          "b_fall": 0,
+          "c_recovery": 0,
+          "d_pathology_stable": 0,
+          "n_discordant_pairs": 0,
+          "chi2_statistic": 0.0,
+          "degrees_of_freedom": 1,
+          "p_value": 1.0,
+          "is_significant_alpha_05": false,
+          "cohen_g": 0.0,
+          "effect_size_magnitude": "despreciable",
+          "directional_bias": "simétrico"
+        },
+        "r0_vs_r3": {
+          "stratum": "r0_vs_r3",
+          "contingency_table": [
+            [
+              12,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "a_sound_stable": 12,
+          "b_fall": 0,
+          "c_recovery": 0,
+          "d_pathology_stable": 0,
+          "n_discordant_pairs": 0,
+          "chi2_statistic": 0.0,
+          "degrees_of_freedom": 1,
+          "p_value": 1.0,
+          "is_significant_alpha_05": false,
+          "cohen_g": 0.0,
+          "effect_size_magnitude": "despreciable",
+          "directional_bias": "simétrico"
+        }
+      }
+    }
+  }
+}

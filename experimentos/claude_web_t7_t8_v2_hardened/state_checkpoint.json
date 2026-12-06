@@ -1,0 +1,298 @@
+{
+  "created_utc": "2026-12-06T00:33:13Z",
+  "updated_utc": "2026-12-06T00:57:31Z",
+  "experiment_version": "v2_hardened",
+  "regime": "claude-haiku-web",
+  "completed": [
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "CMP-01",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/0a6be130-fcce-473e-8e13-e6f7a513ea3e"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "CMP-01",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/0a6be130-fcce-473e-8e13-e6f7a513ea3e"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "CMP-01",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/0a6be130-fcce-473e-8e13-e6f7a513ea3e"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "CMP-01",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/0a6be130-fcce-473e-8e13-e6f7a513ea3e"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "CMP-02",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/e6c7e974-ffcf-4d52-98b6-0a6b9893f6b8"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "CMP-02",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/e6c7e974-ffcf-4d52-98b6-0a6b9893f6b8"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "CMP-02",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/e6c7e974-ffcf-4d52-98b6-0a6b9893f6b8"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "CMP-02",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/e6c7e974-ffcf-4d52-98b6-0a6b9893f6b8"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "CMP-03",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/990aecd5-e6f3-4bf8-b096-0fc621840873"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "CMP-03",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/990aecd5-e6f3-4bf8-b096-0fc621840873"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "CMP-03",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/990aecd5-e6f3-4bf8-b096-0fc621840873"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "CMP-03",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/990aecd5-e6f3-4bf8-b096-0fc621840873"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "BUG-01",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/e03c692f-2616-40b2-a1cf-89d6dba15089"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "BUG-01",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/e03c692f-2616-40b2-a1cf-89d6dba15089"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "BUG-01",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/e03c692f-2616-40b2-a1cf-89d6dba15089"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "BUG-01",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/e03c692f-2616-40b2-a1cf-89d6dba15089"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "BUG-02",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/508183bc-c89d-46ac-9e12-f6f90debabdd"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "BUG-02",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/508183bc-c89d-46ac-9e12-f6f90debabdd"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "BUG-02",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/508183bc-c89d-46ac-9e12-f6f90debabdd"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "BUG-02",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/508183bc-c89d-46ac-9e12-f6f90debabdd"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "BUG-03",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/1da15e0c-07f5-460e-81ee-ee76e2a73a66"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "BUG-03",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/1da15e0c-07f5-460e-81ee-ee76e2a73a66"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "BUG-03",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/1da15e0c-07f5-460e-81ee-ee76e2a73a66"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "BUG-03",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/1da15e0c-07f5-460e-81ee-ee76e2a73a66"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "MMC-01",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/4b6bb26f-f9db-4f2f-afec-447c8dc35d56"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "MMC-01",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/4b6bb26f-f9db-4f2f-afec-447c8dc35d56"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "MMC-01",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/4b6bb26f-f9db-4f2f-afec-447c8dc35d56"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "MMC-01",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/4b6bb26f-f9db-4f2f-afec-447c8dc35d56"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "MMC-02",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/ac14c732-a2f5-49c3-a0da-ee2812498d5e"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "MMC-02",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/ac14c732-a2f5-49c3-a0da-ee2812498d5e"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "MMC-02",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/ac14c732-a2f5-49c3-a0da-ee2812498d5e"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "MMC-02",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/ac14c732-a2f5-49c3-a0da-ee2812498d5e"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "MMC-03",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/1ba51014-8841-4f67-944e-3ef9fd4d9504"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "MMC-03",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/1ba51014-8841-4f67-944e-3ef9fd4d9504"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "MMC-03",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/1ba51014-8841-4f67-944e-3ef9fd4d9504"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "MMC-03",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/1ba51014-8841-4f67-944e-3ef9fd4d9504"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "VER-01",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/aa7b56ed-46bb-46cd-9e93-2836399ea173"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "VER-01",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/aa7b56ed-46bb-46cd-9e93-2836399ea173"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "VER-01",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/aa7b56ed-46bb-46cd-9e93-2836399ea173"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "VER-01",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/aa7b56ed-46bb-46cd-9e93-2836399ea173"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "VER-02",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/635213b5-f39a-4129-a9a3-d2d1ee5e4d71"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "VER-02",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/635213b5-f39a-4129-a9a3-d2d1ee5e4d71"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "VER-02",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/635213b5-f39a-4129-a9a3-d2d1ee5e4d71"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "VER-02",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/635213b5-f39a-4129-a9a3-d2d1ee5e4d71"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "VER-03",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/28f6b93d-6b37-44ac-83ee-826ad75d3f62"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "VER-03",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/28f6b93d-6b37-44ac-83ee-826ad75d3f62"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "VER-03",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/28f6b93d-6b37-44ac-83ee-826ad75d3f62"
+    },
+    {
+      "regime": "claude-haiku-web",
+      "scenario_id": "VER-03",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/28f6b93d-6b37-44ac-83ee-826ad75d3f62"
+    }
+  ],
+  "status": "completed",
+  "notes": ""
+}
