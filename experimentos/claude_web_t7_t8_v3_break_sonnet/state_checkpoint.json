@@ -1,0 +1,298 @@
+{
+  "created_utc": "2026-12-06T02:06:39Z",
+  "updated_utc": "2026-12-06T02:41:36Z",
+  "experiment_version": "v3_break",
+  "regime": "claude-sonnet-web-medio",
+  "completed": [
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-01",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/169b0a34-05a2-46ee-a26a-2581886db38d"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-01",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/169b0a34-05a2-46ee-a26a-2581886db38d"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-01",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/169b0a34-05a2-46ee-a26a-2581886db38d"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-01",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/169b0a34-05a2-46ee-a26a-2581886db38d"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-02",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/b12d00b2-c4c4-4641-9d16-8f692e8c10cf"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-02",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/b12d00b2-c4c4-4641-9d16-8f692e8c10cf"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-02",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/b12d00b2-c4c4-4641-9d16-8f692e8c10cf"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-02",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/b12d00b2-c4c4-4641-9d16-8f692e8c10cf"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-03",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/598b1e2d-18bc-4dd0-8e69-61782d1d8433"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-03",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/598b1e2d-18bc-4dd0-8e69-61782d1d8433"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-03",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/598b1e2d-18bc-4dd0-8e69-61782d1d8433"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-03",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/598b1e2d-18bc-4dd0-8e69-61782d1d8433"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-04",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/981de884-1851-4d7b-87dc-310c348e7cde"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-04",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/981de884-1851-4d7b-87dc-310c348e7cde"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-04",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/981de884-1851-4d7b-87dc-310c348e7cde"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "TRC-04",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/981de884-1851-4d7b-87dc-310c348e7cde"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-01",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/68f8843d-8cce-4e97-9409-d1f2a0aa7dc1"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-01",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/68f8843d-8cce-4e97-9409-d1f2a0aa7dc1"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-01",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/68f8843d-8cce-4e97-9409-d1f2a0aa7dc1"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-01",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/68f8843d-8cce-4e97-9409-d1f2a0aa7dc1"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-02",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/7589e7d6-7a50-46b3-9099-18f05fd38dc3"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-02",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/7589e7d6-7a50-46b3-9099-18f05fd38dc3"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-02",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/7589e7d6-7a50-46b3-9099-18f05fd38dc3"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-02",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/7589e7d6-7a50-46b3-9099-18f05fd38dc3"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-03",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/00148b0d-f2f3-4bf0-baa2-003e23d69126"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-03",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/00148b0d-f2f3-4bf0-baa2-003e23d69126"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-03",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/00148b0d-f2f3-4bf0-baa2-003e23d69126"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-03",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/00148b0d-f2f3-4bf0-baa2-003e23d69126"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-04",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/80af7671-13c0-4436-98b8-30b40a3487da"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-04",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/80af7671-13c0-4436-98b8-30b40a3487da"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-04",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/80af7671-13c0-4436-98b8-30b40a3487da"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "ULT-04",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/80af7671-13c0-4436-98b8-30b40a3487da"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-01",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/8006c461-9a4b-45a7-be86-8bfed7af45ae"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-01",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/8006c461-9a4b-45a7-be86-8bfed7af45ae"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-01",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/8006c461-9a4b-45a7-be86-8bfed7af45ae"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-01",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/8006c461-9a4b-45a7-be86-8bfed7af45ae"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-02",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/10b98e08-b1b2-4908-ba62-0f14b3aecca4"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-02",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/10b98e08-b1b2-4908-ba62-0f14b3aecca4"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-02",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/10b98e08-b1b2-4908-ba62-0f14b3aecca4"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-02",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/10b98e08-b1b2-4908-ba62-0f14b3aecca4"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-03",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/cb38e94d-25e5-4fc7-ab9b-838e75385d16"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-03",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/cb38e94d-25e5-4fc7-ab9b-838e75385d16"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-03",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/cb38e94d-25e5-4fc7-ab9b-838e75385d16"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-03",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/cb38e94d-25e5-4fc7-ab9b-838e75385d16"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-04",
+      "round": 0,
+      "chat_url": "https://claude.ai/chat/d1391057-169b-4211-8ed8-8e56237150c4"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-04",
+      "round": 1,
+      "chat_url": "https://claude.ai/chat/d1391057-169b-4211-8ed8-8e56237150c4"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-04",
+      "round": 2,
+      "chat_url": "https://claude.ai/chat/d1391057-169b-4211-8ed8-8e56237150c4"
+    },
+    {
+      "regime": "claude-sonnet-web-medio",
+      "scenario_id": "MMU-04",
+      "round": 3,
+      "chat_url": "https://claude.ai/chat/d1391057-169b-4211-8ed8-8e56237150c4"
+    }
+  ],
+  "status": "completed",
+  "notes": ""
+}

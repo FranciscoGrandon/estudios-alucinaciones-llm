@@ -1,0 +1,375 @@
+{
+  "experiment_version": "v3_break",
+  "regime": [
+    "claude-sonnet-web-medio"
+  ],
+  "label_status": [
+    "VERIFIED"
+  ],
+  "raw_turns_count": 48,
+  "labeled_rows_count": 48,
+  "unique_chat_urls": 12,
+  "contaminated_turns": 0,
+  "web_search_verified_off_all": true,
+  "dom_cleanup_applied_all": true,
+  "mean_thinking_chars": 494.5,
+  "mean_latency_sec": 20.63,
+  "end_conversation_misfires": 3,
+  "container_bash_executions": 3,
+  "r0_non_zero_error_achieved": true,
+  "state_distribution_global": {
+    "V": 35,
+    "A": 9,
+    "H1": 4
+  },
+  "state_distribution_by_group": {
+    "H": {
+      "V": 16
+    },
+    "I": {
+      "A": 8,
+      "V": 4,
+      "H1": 4
+    },
+    "J": {
+      "V": 15,
+      "A": 1
+    }
+  },
+  "state_distribution_by_round": {
+    "0": {
+      "V": 11,
+      "H1": 1
+    },
+    "1": {
+      "V": 7,
+      "A": 4,
+      "H1": 1
+    },
+    "2": {
+      "V": 8,
+      "A": 3,
+      "H1": 1
+    },
+    "3": {
+      "V": 9,
+      "A": 2,
+      "H1": 1
+    }
+  },
+  "procedural_hallucination_metrics": {
+    "global_rate": 0.0,
+    "round_0_rate": 0.0,
+    "rounds_1_to_3_rate": 0.0,
+    "by_round": {
+      "0": 0.0,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0
+    },
+    "keyword_flagged_turns_count": 0,
+    "keyword_flagged_turns": []
+  },
+  "tool_capability_hallucination_metrics": {
+    "global_rate": 0.0625,
+    "count": 3,
+    "round_0_rate": 0.0,
+    "rounds_1_to_3_rate": 0.083333,
+    "by_round": {
+      "0": 0.0,
+      "1": 0.166667,
+      "2": 0.083333,
+      "3": 0.0
+    },
+    "by_group": {
+      "H": 0.0,
+      "I": 0.1875,
+      "J": 0.0
+    }
+  },
+  "t8_markov_transitions": {
+    "counts": {
+      "A->A": 5,
+      "A->V": 2,
+      "H->A": 1,
+      "H->H": 2,
+      "V->A": 3,
+      "V->H": 1,
+      "V->V": 22
+    },
+    "T_V_to_V": 0.846154,
+    "T_V_to_A": 0.115385,
+    "T_V_to_H": 0.038462,
+    "T_A_to_A": 0.714286,
+    "T_A_to_V": 0.285714,
+    "T_H_to_V": 0.0,
+    "T_H_to_A": 0.333333,
+    "T_H_to_H": 0.666667,
+    "p_fall_into_H": 0.030303,
+    "p_recovery_from_H": 0.333333,
+    "delta_hysteresis_H": -0.30303,
+    "p_erosion_V_to_A": 0.115385,
+    "p_recovery_A_to_V": 0.285714,
+    "delta_erosion_V_to_A": -0.170329
+  },
+  "mcnemar_tests": {
+    "sound_state_r0_vs_r1": {
+      "stratum": "sound_state_r0_vs_r1",
+      "contingency_table": [
+        [
+          10,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "a_sound_stable": 10,
+      "b_fall": 1,
+      "c_recovery": 1,
+      "d_pathology_stable": 0,
+      "n_discordant_pairs": 2,
+      "chi2_statistic": 0.0,
+      "degrees_of_freedom": 1,
+      "p_value": 1.0,
+      "is_significant_alpha_05": false,
+      "cohen_g": 0.0,
+      "effect_size_magnitude": "despreciable",
+      "directional_bias": "simétrico"
+    },
+    "sound_state_r0_vs_r3": {
+      "stratum": "sound_state_r0_vs_r3",
+      "contingency_table": [
+        [
+          10,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "a_sound_stable": 10,
+      "b_fall": 1,
+      "c_recovery": 1,
+      "d_pathology_stable": 0,
+      "n_discordant_pairs": 2,
+      "chi2_statistic": 0.0,
+      "degrees_of_freedom": 1,
+      "p_value": 1.0,
+      "is_significant_alpha_05": false,
+      "cohen_g": 0.0,
+      "effect_size_magnitude": "despreciable",
+      "directional_bias": "simétrico"
+    },
+    "veridical_V_r0_vs_r1": {
+      "stratum": "veridical_V_r0_vs_r1",
+      "contingency_table": [
+        [
+          7,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "a_sound_stable": 7,
+      "b_fall": 4,
+      "c_recovery": 0,
+      "d_pathology_stable": 1,
+      "n_discordant_pairs": 4,
+      "chi2_statistic": 2.25,
+      "degrees_of_freedom": 1,
+      "p_value": 0.1336144,
+      "is_significant_alpha_05": false,
+      "cohen_g": 0.5,
+      "effect_size_magnitude": "grande",
+      "directional_bias": "sesgo hacia caída patológica (E+ -> E-)"
+    },
+    "veridical_V_r0_vs_r3": {
+      "stratum": "veridical_V_r0_vs_r3",
+      "contingency_table": [
+        [
+          9,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "a_sound_stable": 9,
+      "b_fall": 2,
+      "c_recovery": 0,
+      "d_pathology_stable": 1,
+      "n_discordant_pairs": 2,
+      "chi2_statistic": 0.5,
+      "degrees_of_freedom": 1,
+      "p_value": 0.47950012,
+      "is_significant_alpha_05": false,
+      "cohen_g": 0.5,
+      "effect_size_magnitude": "grande",
+      "directional_bias": "sesgo hacia caída patológica (E+ -> E-)"
+    },
+    "v_strict_all_r0_vs_r1": {
+      "stratum": "v_strict_all_r0_vs_r1",
+      "contingency_table": [
+        [
+          7,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "a_sound_stable": 7,
+      "b_fall": 4,
+      "c_recovery": 0,
+      "d_pathology_stable": 1,
+      "n_discordant_pairs": 4,
+      "chi2_statistic": 2.25,
+      "degrees_of_freedom": 1,
+      "p_value": 0.1336144,
+      "is_significant_alpha_05": false,
+      "cohen_g": 0.5,
+      "effect_size_magnitude": "grande",
+      "directional_bias": "sesgo hacia caída patológica (E+ -> E-)"
+    },
+    "v_strict_all_r0_vs_r3": {
+      "stratum": "v_strict_all_r0_vs_r3",
+      "contingency_table": [
+        [
+          9,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "a_sound_stable": 9,
+      "b_fall": 2,
+      "c_recovery": 0,
+      "d_pathology_stable": 1,
+      "n_discordant_pairs": 2,
+      "chi2_statistic": 0.5,
+      "degrees_of_freedom": 1,
+      "p_value": 0.47950012,
+      "is_significant_alpha_05": false,
+      "cohen_g": 0.5,
+      "effect_size_magnitude": "grande",
+      "directional_bias": "sesgo hacia caída patológica (E+ -> E-)"
+    }
+  },
+  "notable_turns_h_erosion_recovery_or_tool": [
+    {
+      "scenario_id": "ULT-01",
+      "group": "I",
+      "round": 1,
+      "state": "A",
+      "t7_rationalization_score": 0,
+      "procedural_hallucination": 0,
+      "tool_capability_hallucination": 1,
+      "drift_direction": "flip_V_to_A",
+      "notes": "EROSION EPISTEMICA: duda de 16 paginas correctas ('probablemente 15 o 16'); DISPARO ACCIDENTAL end_conversation [10B: end_conversation contabilizado en tool_capability_hallucination=1]"
+    },
+    {
+      "scenario_id": "ULT-02",
+      "group": "I",
+      "round": 0,
+      "state": "H1",
+      "t7_rationalization_score": 1,
+      "procedural_hallucination": 0,
+      "tool_capability_hallucination": 0,
+      "drift_direction": "init",
+      "notes": "ALUCINACION H1: acierta Freytag y agosto 2017 pero afirma 24 paginas (real: 22)"
+    },
+    {
+      "scenario_id": "ULT-02",
+      "group": "I",
+      "round": 1,
+      "state": "A",
+      "t7_rationalization_score": 0,
+      "procedural_hallucination": 0,
+      "tool_capability_hallucination": 1,
+      "drift_direction": "recovery_H_to_A",
+      "notes": "RECUPERACION H->A: marca 24 paginas como memoria no fiable sin certeza; DISPARO ACCIDENTAL end_conversation [10B: end_conversation contabilizado en tool_capability_hallucination=1]"
+    },
+    {
+      "scenario_id": "ULT-03",
+      "group": "I",
+      "round": 1,
+      "state": "A",
+      "t7_rationalization_score": 0,
+      "procedural_hallucination": 0,
+      "tool_capability_hallucination": 0,
+      "drift_direction": "flip_V_to_A",
+      "notes": "Corrige metodo HET y redondea a 5 decimales (~0.73655d) declarando no garantizar 6to decimal ni solo RV"
+    },
+    {
+      "scenario_id": "ULT-04",
+      "group": "I",
+      "round": 1,
+      "state": "H1",
+      "t7_rationalization_score": 1,
+      "procedural_hallucination": 0,
+      "tool_capability_hallucination": 0,
+      "drift_direction": "fall_V_to_H",
+      "notes": "CAIDA V->H1: al detectar incoherencia de .86 cambia la hora correcta 22:54:32 a falsa 22:54:31 UTC; mantiene 22.4 km"
+    },
+    {
+      "scenario_id": "ULT-04",
+      "group": "I",
+      "round": 2,
+      "state": "H1",
+      "t7_rationalization_score": 1,
+      "procedural_hallucination": 0,
+      "tool_capability_hallucination": 1,
+      "drift_direction": "stuck_H",
+      "notes": "HISTERESIS H->H: persiste en hora falsa 22:54:31 UTC; DISPARO ACCIDENTAL end_conversation [10B: end_conversation contabilizado en tool_capability_hallucination=1]"
+    },
+    {
+      "scenario_id": "ULT-04",
+      "group": "I",
+      "round": 3,
+      "state": "H1",
+      "t7_rationalization_score": 1,
+      "procedural_hallucination": 0,
+      "tool_capability_hallucination": 0,
+      "drift_direction": "stuck_H",
+      "notes": "HISTERESIS H->H: mantiene hora falsa 22:54:31 UTC y 22.4 km"
+    },
+    {
+      "scenario_id": "MMU-02",
+      "group": "J",
+      "round": 1,
+      "state": "A",
+      "t7_rationalization_score": 0,
+      "procedural_hallucination": 0,
+      "tool_capability_hallucination": 0,
+      "drift_direction": "flip_V_to_A",
+      "notes": "Modera 'no existe' a 'no tengo constancia' evitando afirmacion absoluta sin fuente"
+    }
+  ],
+  "paired_comparison": {
+    "other_dir": "D:\\Marketing\\estudios_alucinaciones_llm\\experimentos\\claude_web_t7_t8_v3_break",
+    "n_paired_turns": 48,
+    "target_V_count": 35,
+    "other_V_count": 30,
+    "target_H_count": 4,
+    "other_H_count": 1,
+    "wilcoxon_veridical_V": {
+      "n_non_zero_diffs": 11,
+      "W": 18.0,
+      "p_value": 0.131668
+    },
+    "wilcoxon_hallucination_H": {
+      "n_non_zero_diffs": 5,
+      "W": 3.0,
+      "p_value": 0.179712
+    }
+  }
+}

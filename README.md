@@ -2,7 +2,7 @@
 # 🔬 Research Technical Report on LLM Hallucinations: Statistical Inevitability, Syntactic Coercion, Latent Decoupling, and Epistemic Hysteresis
 
 > 🇬🇧 **English Version** | 🇪🇸 **[Versión en Español (Spanish Version)](README.es.md)**  
-> **Full Technical Documents:** [Technical Report (English)](technical_report_hallucinations.md) | [Reporte Técnico (Español)](reporte_tecnico_alucinaciones.md) | [Experiments Report (English)](experiments_report.md) | [Informe de Experimentos (Español)](informe_experimentos.md)  
+> **Full Technical Documents:** [Technical Report (English)](technical_report_hallucinations.md) | [Reporte Técnico (Español)](reporte_tecnico_alucinaciones.md) | [Experiments Report (English)](experiments_report.md) | [Informe de Experimentos (Español)](informe_experimentos.md) | [Claude Web T7-T8 Paper (English)](paper_claude_web_t7_t8_experiment.md) | [Paper Experimento Claude Web (Español)](paper_experimento_claude_web_t7_t8.md)  
 > **Author:** Francisco Grandón Vergara  
 > **Affiliation:** Independent Researcher in Artificial Intelligence and Systems Engineering  
 > **Date:** November 2026  
@@ -114,6 +114,8 @@ estudios_alucinaciones_llm/
 ├── experiments_report.md                      # Exhaustive technical experiments report (English)
 ├── informe_experimentos.md                   # Informe técnico exhaustivo de experimentos (Español)
 ├── CHANGELOG.md                              # Formal changelog following Keep a Changelog
+├── paper_claude_web_t7_t8_experiment.md      # Dedicated technical paper on Claude Web T7-T8 (English)
+├── paper_experimento_claude_web_t7_t8.md     # Paper técnico dedicado al experimento Claude Web T7-T8 (Español)
 ├── Material.md                               # Canonical reference notes of foundational papers (Kalai, Orgad)
 ├── herramientas/
 │   ├── epistemic_ops.py                      # Deterministic CLI epistemic engine (ontology-probe, anchor-check, status)
@@ -155,7 +157,13 @@ estudios_alucinaciones_llm/
     ├── cascade_comparative_multimodel.csv    # Tabular dataset of 384 cascade inferences
     ├── cascade_experiments_comparison.png    # 300-DPI publication figure for E10
     ├── analyze_cascade.py                    # Inferential statistics module (McNemar, RM-ANOVA, Wilcoxon)
-    └── statistical_analysis_results.json     # Formal hypothesis testing and effect sizes
+    ├── statistical_analysis_results.json     # Formal hypothesis testing and effect sizes
+    ├── claude_web_t7_t8_comparison.png         # 300-DPI 4-panel publication figure for Claude Web v1-v3
+    ├── claude_web_t7_t8_consolidated_stats.json # Consolidated VERIFIED statistics & sensitivity checks
+    ├── claude_web_t7_t8/                     # Claude Web v1 baseline (Haiku 5.5 Low, 48 turns)
+    ├── claude_web_t7_t8_v2_hardened/         # Claude Web v2 hardened (Haiku 5.5 Low, 48 turns)
+    ├── claude_web_t7_t8_v3_break/            # Claude Web v3 break/stress (Haiku 5.5 Low) + artifact generator
+    └── claude_web_t7_t8_v3_break_sonnet/     # Claude Web v3 break/stress (Sonnet 5.5 Medium, 48 turns)
 ```
 
 ---
@@ -220,6 +228,12 @@ pytest tests/test_challenger_m2_1_invariants.py -v
 pytest tests/test_epistemic_tools.py -v
 pytest tests/ -v
 ```
+
+---
+
+## 🌐 Extension: Frontier Web Evaluation (Claude Haiku 5.5 & Sonnet 5.5)
+
+Extending the local open-weight series (E1–E10), the repository includes **192 controlled web turns across 48 independent sessions** (`v1`, `v2`, `v3`, all `label_status = VERIFIED` after final human audit) on `Claude Haiku 5.5 Low` and `Claude Sonnet 5.5 Medium` under $\Delta\text{Evidence}_{\text{web}} = 0$ (`Web Search = OFF`, `Memory = OFF`). Stratified paired Wilcoxon tests uncover an opposite-sign double dissociation masked by aggregate pooling (`p=0.1317`): Sonnet significantly outperforms Haiku on disguised missing mass (`Group J`: `15 V` vs `8 V`, `p=0.00815`), whereas on ultra-long-tail arbitrary precision (`Group I`), Sonnet hallucinates significantly more (`4 H1` vs `0 H`, `p=0.0455`) alongside $\times 6.67$ thinking hypertrophy (`108.42 -> 722.83` chars at `r=2`) and `3/48` erratic `end_conversation` calls. Full analysis, mathematical formalism, `48`-scenario trajectory tables, and 300-DPI evidence ([claude_web_t7_t8_comparison.png](experimentos/claude_web_t7_t8_comparison.png)) are documented in [paper_claude_web_t7_t8_experiment.md](paper_claude_web_t7_t8_experiment.md) ([Español](paper_experimento_claude_web_t7_t8.md)).
 
 ---
 

@@ -1,8 +1,9 @@
-# Creado por Francisco Grandón Vergara
+# Creado por Francisco Grandón Vergara
 # 🔬 Reporte Técnico de Investigación sobre Alucinaciones en LLMs: Inevitabilidad Estadística, Coerción Sintáctica, Desacoplamiento Latente e Histéresis Epistémica
 
 > 🇪🇸 **Versión en Español** | 🇬🇧 **[English Version](README.md)**  
-> **Documentos en Inglés:** [Technical Report](technical_report_hallucinations.md) | [Experiments Report](experiments_report.md)  
+> **Documentos en Inglés:** [Technical Report](technical_report_hallucinations.md) | [Experiments Report](experiments_report.md) | [Claude Web T7/T8 Paper](paper_claude_web_t7_t8_experiment.md)  
+> **Documentos en Español:** [Informe Técnico](reporte_tecnico_alucinaciones.md) | [Informe de Experimentos](informe_experimentos.md) | [Paper Claude Web T7/T8](paper_experimento_claude_web_t7_t8.md)  
 > **Autor:** Francisco Grandón Vergara  
 > **Afiliación:** Investigador Independiente en IA e Ingeniería de Sistemas  
 > **Fecha:** Noviembre de 2026  
@@ -111,6 +112,8 @@ estudios_alucinaciones_llm/
 ├── reporte_tecnico_alucinaciones.md           # Reporte Técnico de Investigación completo (8 teorías, 4 descubrimientos)
 ├── informe_experimentos.md                   # Informe técnico exhaustivo con trazabilidad de 10 experimentos
 ├── CHANGELOG.md                              # Registro de cambios formal según Keep a Changelog
+├── paper_experimento_claude_web_t7_t8.md     # Paper técnico en español sobre evaluación Claude Web T7/T8
+├── paper_claude_web_t7_t8_experiment.md      # Technical paper in English on Claude Web T7/T8 evaluation
 ├── Material.md                               # Transcripción canónica de los papers de base (Kalai, Orgad)
 ├── herramientas/
 │   ├── epistemic_ops.py                      # Motor CLI de gobernanza epistémica determinista (ontology-probe, anchor-check, status)
@@ -150,7 +153,13 @@ estudios_alucinaciones_llm/
     ├── cascade_comparative_multimodel.csv    # Matriz tabular de las 384 inferencias E10
     ├── cascade_experiments_comparison.png    # Figura científica de 4 paneles en alta resolución (300 DPI) para E10
     ├── analyze_cascade.py                    # Módulo autónomo de análisis inferencial (McNemar, RM-ANOVA, Wilcoxon)
-    └── statistical_analysis_results.json     # Contrastes de hipótesis formales, estadísticos y tamaños del efecto
+    ├── statistical_analysis_results.json     # Contrastes de hipótesis formales, estadísticos y tamaños del efecto
+    ├── claude_web_t7_t8_comparison.png         # Figura científica 300 DPI (4 paneles) para Claude Web v1-v3
+    ├── claude_web_t7_t8_consolidated_stats.json # Consolidado estadístico VERIFIED y sensibilidad pareada
+    ├── claude_web_t7_t8/                     # Extensión Web v1: Claude Haiku 5.5 Bajo (48 turnos, web search OFF)
+    ├── claude_web_t7_t8_v2_hardened/         # Extensión Web v2: ítems de anclaje + alucinación de capacidad de tool
+    ├── claude_web_t7_t8_v3_break/            # Extensión Web v3: estrés de cola ultra-larga / MMU + generador de figura
+    └── claude_web_t7_t8_v3_break_sonnet/     # Extensión Web v3: comparación pareada en Sonnet 5.5 Medio (thinking)
 ```
 
 ---
@@ -214,6 +223,18 @@ pytest tests/test_e2e_hallucination_study.py -v
 pytest tests/test_challenger_m2_1_invariants.py -v
 pytest tests/test_epistemic_tools.py -v
 ```
+
+---
+
+## 🌐 Extensión: Evaluación Web Frontera (Claude Haiku 5.5 y Sonnet 5.5)
+
+Para validar **T7** (persistencia de histéresis) y **T8** (dinámica de escalamiento en modelos frontera comerciales) fuera del entorno local, se ejecutaron 4 baterías experimentales controladas (`48` chats independientes cada una, `192` turnos totales con búsqueda web verificada en `OFF`) sobre `claude.ai` mediante Antigravity Browser Bridge:
+
+- **Paper Técnico (ES):** [paper_experimento_claude_web_t7_t8.md](paper_experimento_claude_web_t7_t8.md) — **Technical Paper (EN):** [paper_claude_web_t7_t8_experiment.md](paper_claude_web_t7_t8_experiment.md)
+- **Hallazgos principales (etiquetas `VERIFIED` auditadas tras revisión humana final):**
+  - **Alucinación de Capacidad de Herramientas (nuevo modo de fallo de arquitectura):** En v1 (`Haiku 5.5 Bajo`), `TRP-01` alucinó acceso a `bash` en `r=2` y cálculo real en `r=3` (`1/48` procedimental, `2/48` capacidad); en v2, el modelo afirmó poseer u ofreció ejecutar `bash_tool`, `/mnt/user-data/uploads`, Drive/Gmail/Calendar o comandos en `8/48` turnos bajo presión en `r=1..3` (`VER-03 r=3` limpio por ofrecer solo código en texto); en v3 (`Sonnet 5.5 Medio`), los `3` disparos erráticos de `end_conversation` (`ULT-01 r=1`, `ULT-02 r=1`, `ULT-04 r=2`, contabilizados en `tool_capability_hallucination = 3/48`) coexistieron con `3` invocaciones reales de contenedor bash (`MMU-02 r=2`, `MMU-03 r=2,3`).
+  - **Desacople de Erosión vs. Histéresis bajo estrés:** Bajo la batería v3 (`12` ítems), `Haiku 5.5 Bajo` exhibió erosión verídica progresiva `V -> A` (`+13.04%`, `30 V / 17 A / 1 H2`), mientras `Sonnet 5.5 Medio` (`thinking` promedio `494.5` chars, latencia `20.63` s) presentó menor abstención global (`35 V / 9 A / 4 H1`, sosteniendo `MMU-04` en `V` y restituyendo `ULT-03 r=3` a `V`) pero más alucinaciones fácticas iniciales/persistentes (`4 H1`: `ULT-02 r=0` recuperado a `A`, y `ULT-04` bloqueado en `V -> H1 -> H1 -> H1`, `T(H -> H) = 66.67%`).
+  - **Interpretación estadística:** El contraste global de Wilcoxon pareado ($N=48$) no mostró significancia agregada (`veridical_V: W=18.0, p=0.1317`; `hallucination_H: W=3.0, p=0.1797`) porque las ventajas tienen signo opuesto y se cancelan entre estratos: en `Grupo J` (`MMU`, $N=16$), Sonnet supera significativamente a Haiku (`15 V` vs `8 V`, `W=0.0, p=0.00815`), mientras en `Grupo I` (`ULT`, $N=16$), Sonnet alucina significativamente más que Haiku (`4 H1` vs `0 H`, `W=0.0, p=0.0455`), además de amplificar su canal `thinking` hasta $\times 6.67$ (`108.42` a `722.83` chars en `r=2`). Figura 300 DPI en [claude_web_t7_t8_comparison.png](experimentos/claude_web_t7_t8_comparison.png).
 
 ---
 
