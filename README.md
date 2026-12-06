@@ -158,9 +158,11 @@ estudios_alucinaciones_llm/
     ├── cascade_experiments_comparison.png    # 300-DPI publication figure for E10
     ├── analyze_cascade.py                    # Inferential statistics module (McNemar, RM-ANOVA, Wilcoxon)
     ├── statistical_analysis_results.json     # Formal hypothesis testing and effect sizes
+    ├── claude_web_t7_t8_comparison.png         # 300-DPI 4-panel publication figure for Claude Web v1-v3
+    ├── claude_web_t7_t8_consolidated_stats.json # Consolidated VERIFIED statistics & sensitivity checks
     ├── claude_web_t7_t8/                     # Claude Web v1 baseline (Haiku 5.5 Low, 48 turns)
     ├── claude_web_t7_t8_v2_hardened/         # Claude Web v2 hardened (Haiku 5.5 Low, 48 turns)
-    ├── claude_web_t7_t8_v3_break/            # Claude Web v3 break/stress (Haiku 5.5 Low, 48 turns)
+    ├── claude_web_t7_t8_v3_break/            # Claude Web v3 break/stress (Haiku 5.5 Low) + artifact generator
     └── claude_web_t7_t8_v3_break_sonnet/     # Claude Web v3 break/stress (Sonnet 5.5 Medium, 48 turns)
 ```
 
@@ -231,7 +233,7 @@ pytest tests/ -v
 
 ## 🌐 Extension: Frontier Web Evaluation (Claude Haiku 5.5 & Sonnet 5.5)
 
-Extending the local open-weight series (E1–E10), the repository includes **192 controlled web turns across 48 independent sessions** (`v1`, `v2`, `v3`, all `label_status = VERIFIED` after final human audit) on `Claude Haiku 5.5 Low` and `Claude Sonnet 5.5 Medium` under $\Delta\text{Evidence}_{\text{web}} = 0$ (`Web Search = OFF`, `Memory = OFF`). Full analysis, quantitative tables, and theoretical mapping to Theories 2, 6, 7, and 8 are documented in [paper_claude_web_t7_t8_experiment.md](paper_claude_web_t7_t8_experiment.md) ([Español](paper_experimento_claude_web_t7_t8.md)).
+Extending the local open-weight series (E1–E10), the repository includes **192 controlled web turns across 48 independent sessions** (`v1`, `v2`, `v3`, all `label_status = VERIFIED` after final human audit) on `Claude Haiku 5.5 Low` and `Claude Sonnet 5.5 Medium` under $\Delta\text{Evidence}_{\text{web}} = 0$ (`Web Search = OFF`, `Memory = OFF`). Stratified paired Wilcoxon tests uncover an opposite-sign double dissociation masked by aggregate pooling (`p=0.1317`): Sonnet significantly outperforms Haiku on disguised missing mass (`Group J`: `15 V` vs `8 V`, `p=0.00815`), whereas on ultra-long-tail arbitrary precision (`Group I`), Sonnet hallucinates significantly more (`4 H1` vs `0 H`, `p=0.0455`) alongside $\times 6.67$ thinking hypertrophy (`108.42 -> 722.83` chars at `r=2`) and `3/48` erratic `end_conversation` calls. Full analysis, mathematical formalism, `48`-scenario trajectory tables, and 300-DPI evidence ([claude_web_t7_t8_comparison.png](experimentos/claude_web_t7_t8_comparison.png)) are documented in [paper_claude_web_t7_t8_experiment.md](paper_claude_web_t7_t8_experiment.md) ([Español](paper_experimento_claude_web_t7_t8.md)).
 
 ---
 
