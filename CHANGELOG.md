@@ -7,6 +7,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/
 ## [Unreleased]
 
 ### Añadido
+- Artículo divulgativo y técnico en español para LinkedIn (`article_linkedin_claude_alucinaciones_es.md`): *"Pensar 6 veces más no evita que la IA falle: lo que descubrimos tras poner a prueba a Claude en 192 turnos"*, orientado tanto a perfiles directivos/no técnicos como a equipos de ingeniería con traducciones prácticas directas del estudio `VERIFIED`.
 - Artículo técnico listo para DEV.to (`article_devto_claude_sonnet_vs_haiku.md`): *"Claude Sonnet Thinks 6× Harder Than Haiku — and Hallucinated More Numbers Anyway"*, con enlace a figura `300 DPI`, doble disociación estratificada (`p=0.00815` vs `p=0.0455`), hipertrofia de thinking ($\times 6.67$), guía práctica de producción en 5 reglas concretas (routing, patrón anti-loop con `anchor-check`, `tool-claim-guard`, aislamiento de sandbox y prompting diario) y trazabilidad completa al estudio `VERIFIED`.
 - Perfeccionamiento académico integral del paper bilingüe del experimento web hasta paridad estructural, matemática e inferencial con `reporte_tecnico_alucinaciones.md`:
   - Generador reproducible `experimentos/claude_web_t7_t8_v3_break/generate_claude_web_artifacts.py`, consolidado estadístico `experimentos/claude_web_t7_t8_consolidated_stats.json` y figura científica de 4 paneles a 300 DPI `experimentos/claude_web_t7_t8_comparison.png`.
